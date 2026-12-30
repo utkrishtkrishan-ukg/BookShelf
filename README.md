@@ -1,6 +1,7 @@
 # Good Repo
 
-Discover better repositories. Build faster. Stay ahead of the competition.
+> [!IMPORTANT]
+> **Discover better repositories. Build faster. Stay ahead of the competition.**
 
 ---
 
