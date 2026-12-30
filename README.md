@@ -1,6 +1,6 @@
 # Good Repo
 
-**Good Repo** is a GitHub repository discovery, inspection, and AI-assisted exploration interface built with **Next.js 15**, **React 19**, **Tailwind CSS v4**, and **Rough.js**. It helps developers search open-source projects, track trending repositories, detect AI agent skills (`SKILL.md`), save favorites locally, and generate safe setup prompts for AI coding assistants.
+Discover better repositories. Build faster. Stay ahead of the competition.
 
 ---
 
