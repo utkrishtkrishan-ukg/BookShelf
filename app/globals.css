@@ -94,10 +94,20 @@ textarea:focus-visible {
 }
 
 .app-shell {
-  width: min(100% - 48px, 1280px);
+  width: min(100% - 48px, 1320px);
   min-height: calc(100vh - 118px);
   margin: 0 auto;
   padding-bottom: 24px;
+}
+
+.sticky-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.sticky-chrome .app-header {
+  position: static;
 }
 
 /* ===========================
@@ -114,7 +124,7 @@ textarea:focus-visible {
 
 .app-header-inner {
   display: grid;
-  width: min(100% - 40px, 1440px);
+  width: min(100% - 48px, 1320px);
   min-height: 68px;
   margin: 0 auto;
   grid-template-columns: auto minmax(220px, 460px) auto;
@@ -323,7 +333,7 @@ textarea:focus-visible {
 
 .category-strip-inner {
   display: flex;
-  width: min(100% - 40px, 1440px);
+  width: min(100% - 48px, 1320px);
   margin: 0 auto;
   overflow-x: auto;
   scrollbar-width: none;
@@ -336,10 +346,10 @@ textarea:focus-visible {
 .strip-tab {
   display: inline-flex;
   min-height: 44px;
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 0 18px;
+  padding: 0 12px;
   border: 0;
   border-right: 2px solid var(--ink);
   background: transparent;
@@ -756,6 +766,7 @@ textarea:focus-visible {
    =========================== */
 .content-layout {
   margin-bottom: 48px;
+  scroll-margin-top: 132px;
 }
 
 .results-panel {

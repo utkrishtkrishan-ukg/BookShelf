@@ -241,6 +241,11 @@ export default function GoodRepoApp() {
     setCategory(nextCategory);
     setPage(1);
     setView("discover");
+    if (typeof window !== "undefined" && window.scrollY > 360) {
+      document
+        .getElementById("discover-results")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function toggleSaved(repository) {
@@ -281,41 +286,43 @@ export default function GoodRepoApp() {
 
   return (
     <div className="page-wrapper">
-      <SiteHeader
-        activeView={view}
-        searchValue={searchInput}
-        onSearchChange={changeSearch}
-        onSearchSubmit={submitSearch}
-        onViewChange={changeView}
-      />
+      <div className="sticky-chrome">
+        <SiteHeader
+          activeView={view}
+          searchValue={searchInput}
+          onSearchChange={changeSearch}
+          onSearchSubmit={submitSearch}
+          onViewChange={changeView}
+        />
 
-      <nav className="category-strip" aria-label="Repository categories">
-        <div className="category-strip-inner">
-          <button
-            className={
-              view === "discover" && category === "all"
-                ? "strip-tab active"
-                : "strip-tab"
-            }
-            onClick={() => changeCategory("all")}
-          >
-            ALL REPOS
-          </button>
-          {CATEGORIES.map((item) => (
+        <nav className="category-strip" aria-label="Repository categories">
+          <div className="category-strip-inner">
             <button
               className={
-                view === "discover" && category === item.id
+                view === "discover" && category === "all"
                   ? "strip-tab active"
                   : "strip-tab"
               }
-              key={item.id}
-              onClick={() => changeCategory(item.id)}
+              onClick={() => changeCategory("all")}
             >
-              {item.name.toUpperCase()}
+              ALL REPOS
             </button>
-          ))}
-        </div>
-      </nav>
+            {CATEGORIES.map((item) => (
+              <button
+                className={
+                  view === "discover" && category === item.id
+                    ? "strip-tab active"
+                    : "strip-tab"
+                }
+                key={item.id}
+                onClick={() => changeCategory(item.id)}
+              >
+                {item.name.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
 
       <main className="app-shell">
         <section className="hero-panel">
@@ -418,7 +425,7 @@ export default function GoodRepoApp() {
           </button>
         </section>
 
-        <div className="content-layout" data-view={view}>
+        <div className="content-layout" id="discover-results" data-view={view}>
           <section className="results-panel" data-view={view} aria-live="polite">
             <div className="results-topline">
               <div>
