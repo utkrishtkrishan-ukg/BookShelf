@@ -1,7 +1,6 @@
 # Good Repo
 
-> [!IMPORTANT]
-> **Discover better repositories. Build faster. Stay ahead of the competition.**
+![Discover better repositories. Build faster. Stay ahead of the competition.](docs/tagline.svg)
 
 ---
 
