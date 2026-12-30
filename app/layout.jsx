@@ -1,19 +1,31 @@
 import "./globals.css";
+import { SavedReposProvider } from "./components/saved-repos-provider";
+import RepoChatbot from "./components/repo-chatbot";
 
 export const metadata = {
-  title: "Repo Shelf — hand-picked repositories for developers",
-  description: "A categorized, hand-picked catalog of useful GitHub repositories. Sample design prototype.",
+  title: "Good Repo — GitHub discovery for developers",
+  description:
+    "Discover, search, understand, and save open-source GitHub repositories and agent skills.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
-        <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/gochi-hand-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          href="/fonts/figtree-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        <SavedReposProvider>
+          {children}
+          <RepoChatbot />
+        </SavedReposProvider>
+      </body>
     </html>
   );
 }
