@@ -2,6 +2,8 @@
 
 ![Discover better repositories. Build faster. Stay ahead of the competition.](docs/tagline.svg)
 
+**Live Demo:** [https://bookshelf-gold-phi.vercel.app/](https://bookshelf-gold-phi.vercel.app/)
+
 ---
 
 ## Screenshots
